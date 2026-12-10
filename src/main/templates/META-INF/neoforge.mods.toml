@@ -7,8 +7,8 @@ modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
 displayURL="${mod_url}"
-logoFile="hinge_n_slides.png"
-credits=""
+logoFile="${mod_id}.png"
+credits="${mod_credits}"
 authors = "${mod_authors}"
 description = '''${mod_description}'''
 
@@ -18,12 +18,18 @@ description = '''${mod_description}'''
 [[dependencies."${mod_id}"]]
     modId="neoforge"
     type="required"
-    versionRange="[${neo_version},)"
+    versionRange="${neo_version_range}"
     ordering="NONE"
     side="BOTH"
 [[dependencies."${mod_id}"]]
     modId = "minecraft"
     type = "required"
     versionRange = "${minecraft_version_range}"
+    ordering = "NONE"
+    side = "BOTH"
+[[dependencies."${mod_id}"]]
+    modId = "kotlinforforge"
+    type = "required"
+    versionRange = "[${kotlin_for_forge_version},)"
     ordering = "NONE"
     side = "BOTH"

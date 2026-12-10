@@ -84,13 +84,18 @@ neoForge {
     }
 }
 
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
 dependencies {
-    implementation(jarJar("io.github.llamalad7:mixinextras-neoforge:0.5.0"))
+    implementation(jarJar("io.github.llamalad7:mixinextras-neoforge:0.5.5") { version { strictly "[0.5.0,)"; prefer "0.5.5" } })
 
     // compile against the JEI API but do not include it at runtime
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
     // at runtime, use the full JEI jar for NeoForge
-    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 
     implementation fileTree(dir: "${rootDir}/libs", include: ['*.jar'])
 
@@ -98,7 +103,7 @@ dependencies {
     jarJar(implementation("net.liukrast:blocknet-1.21.1:${blocknet_version}"))
     jarJar(implementation("net.swzo.brass:brassui:${brassui_version}"))
     testImplementation 'org.jetbrains.kotlin:kotlin-test'
-    implementation 'thedarkcolour:kotlinforforge-neoforge:5.12.0'
+    implementation "thedarkcolour:kotlinforforge-neoforge:${kotlin_for_forge_version}"
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
