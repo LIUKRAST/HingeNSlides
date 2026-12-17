@@ -3,7 +3,6 @@ plugins {
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.141'
     id 'idea'
-    id 'org.jetbrains.kotlin.jvm'
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -20,8 +19,6 @@ repositories {
     maven { url = "https://cursemaven.com"}
     maven { url = "https://maven.liukrast.net"} //Deployer
     maven { url = "https://api.modrinth.com/maven" }
-    maven { url = "https://maven.opnsoc.org/releases" }
-    maven { url = 'https://thedarkcolour.github.io/KotlinForForge/' }
     flatDir {
         dirs 'libs'
     }
@@ -81,6 +78,25 @@ neoForge {
         "${mod_id}" {
             sourceSet(sourceSets.main)
         }
+        hns_test {
+            sourceSet(sourceSets.test)
+        }
+    }
+
+    addModdingDependenciesTo(sourceSets.test)
+
+    runs {
+        [client, server, data].each { it.loadedMods = [mods.named(mod_id).get()] }
+        gameTestServer {
+            sourceSet = sourceSets.test
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'hns_test'
+        }
+        testClient {
+            client()
+            sourceSet = sourceSets.test
+            programArgument "--username=dih"
+            systemProperty 'hns.autoTest', 'true'
+        }
     }
 }
 
@@ -96,9 +112,6 @@ dependencies {
 
     jarJar(implementation("net.liukrast:multipart_api-1.21.1:${multipart_api_version}"))
     jarJar(implementation("net.liukrast:blocknet-1.21.1:${blocknet_version}"))
-    jarJar(implementation("net.swzo.brass:brassui:${brassui_version}"))
-    testImplementation 'org.jetbrains.kotlin:kotlin-test'
-    implementation 'thedarkcolour:kotlinforforge-neoforge:5.12.0'
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
@@ -145,7 +158,4 @@ idea {
         downloadSources = true
         downloadJavadoc = true
     }
-}
-kotlin {
-    jvmToolchain(21)
 }
